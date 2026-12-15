@@ -36,6 +36,16 @@ visibility_mode = 1
 texture_normal = ExtResource("3_tex")
 modulate = Color(1, 0.55, 0.42, 1)
 
+[node name="Gear" type="TouchScreenButton" parent="."]
+position = Vector2(248, 4)
+scale = Vector2(0.45, 0.45)
+shape = SubResource("CircleShape2D_btn")
+shape_centered = true
+action = "toggle_tuning"
+visibility_mode = 1
+texture_normal = ExtResource("3_tex")
+modulate = Color(0.95, 0.82, 0.35, 1)
+
 [node name="Jump" type="TouchScreenButton" parent="."]
 position = Vector2(248, 104)
 scale = Vector2(0.5, 0.5)
