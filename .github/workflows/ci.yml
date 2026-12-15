@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        id: godot-bin
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
+
+      - name: Download Godot
+        if: steps.godot-bin.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/godot"
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d "${RUNNER_TEMP}/godot"
+          mv "${RUNNER_TEMP}/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "${RUNNER_TEMP}/godot/godot"
+          chmod +x "${RUNNER_TEMP}/godot/godot"
+
+      - name: Put Godot on PATH
+        run: echo "${RUNNER_TEMP}/godot" >> "$GITHUB_PATH"
+
+      - name: Import
+        run: godot --headless --import
+
+      - name: Test
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://test -ginclude_subdirs -gexit
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        id: godot-bin
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
+
+      - name: Download Godot
+        if: steps.godot-bin.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/godot"
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d "${RUNNER_TEMP}/godot"
+          mv "${RUNNER_TEMP}/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "${RUNNER_TEMP}/godot/godot"
+          chmod +x "${RUNNER_TEMP}/godot/godot"
+
+      - name: Cache export templates
+        id: godot-templates
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot-templates
+          key: godot-export-templates-${{ env.GODOT_VERSION }}
+
+      - name: Download export templates
+        if: steps.godot-templates.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/godot-templates"
+          curl -fsSL -o /tmp/templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q /tmp/templates.tpz -d "${RUNNER_TEMP}/godot-templates"
+
+      - name: Install export templates
+        run: |
+          dest="${HOME}/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "${dest}"
+          cp -a "${RUNNER_TEMP}/godot-templates/templates/." "${dest}/"
+
+      - name: Put Godot on PATH
+        run: echo "${RUNNER_TEMP}/godot" >> "$GITHUB_PATH"
+
+      - name: Import
+        run: godot --headless --import
+
+      - name: Export web
+        run: |
+          mkdir -p build/web
+          godot --headless --export-release "Web" build/web/index.html
+          touch build/web/.nojekyll
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
+          destination_dir: ${{ github.event_name == 'pull_request' && format('pr/{0}', github.event.pull_request.number) || '.' }}
+          keep_files: true
+
+      - name: Short sha
+        if: github.event_name == 'pull_request'
+        id: sha
+        run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Preview comment
+        if: github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v4
+        with:
+          header: godot-preview
+          message: |
+            Playable preview: https://ankush-sharma-code.github.io/godot-starter/pr/${{ github.event.pull_request.number }}/?v=${{ steps.sha.outputs.short }}
