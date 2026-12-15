@@ -21,6 +21,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if tuning == null:
 		return
+	var feet_before := global_position
 	var raw := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var jump_down := Input.is_action_pressed("jump")
 	var dash_down := Input.is_action_pressed("dash")
@@ -41,6 +42,10 @@ func _physics_process(delta: float) -> void:
 	velocity = state.velocity
 	move_and_slide()
 	state.velocity = velocity
+	for node in get_tree().get_nodes_in_group("moving_platform"):
+		var platform := node as MovingPlatform
+		if platform != null and platform.covers_feet(feet_before):
+			global_position += platform.frame_shift
 	$Figure.sync(state, delta)
 	_decay_shake(delta)
 
