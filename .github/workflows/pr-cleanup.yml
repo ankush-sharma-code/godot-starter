@@ -1,0 +1,34 @@
+name: PR preview cleanup
+
+on:
+  pull_request:
+    types:
+      - closed
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Remove preview
+        run: |
+          pr="${{ github.event.pull_request.number }}"
+          if [ ! -d "pr/${pr}" ]; then
+            echo "No preview directory pr/${pr}"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r "pr/${pr}"
+          git commit -m "Remove preview for PR #${pr}"
+          git push
