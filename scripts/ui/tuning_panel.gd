@@ -79,6 +79,15 @@ func _build() -> void:
 	buttons.add_child(_button("Copy values", _on_copy))
 	buttons.add_child(_button("Next room", _on_next_room))
 
+	var copy_box := TextEdit.new()
+	copy_box.name = "CopyBox"
+	copy_box.editable = true
+	copy_box.custom_minimum_size = Vector2(0, 88)
+	copy_box.visible = false
+	copy_box.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	copy_box.add_theme_font_size_override("font_size", 8)
+	column.add_child(copy_box)
+
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -161,8 +170,58 @@ func _on_reset() -> void:
 
 func _on_copy() -> void:
 	var text := copy_text()
+	if OS.has_feature("web"):
+		# writeText has to run inside this tap. The textarea is created in the
+		# same call so iOS can still select it if the clipboard promise fails.
+		_copy_on_web(text)
+		return
 	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
 		DisplayServer.clipboard_set(text)
+		_set_copy_box("", false)
+		return
+	_set_copy_box(text, true)
+
+
+func _copy_on_web(text: String) -> void:
+	var quoted := JSON.stringify(text)
+	JavaScriptBridge.eval(
+		"""
+		(function () {
+			var text = %s;
+			try {
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(text);
+				}
+			} catch (error) {}
+			var box = document.getElementById('godot-copy-box');
+			if (!box) {
+				box = document.createElement('textarea');
+				box.id = 'godot-copy-box';
+				box.readOnly = true;
+				box.setAttribute('aria-label', 'Tuning values');
+				box.style.cssText = 'position:fixed;z-index:99999;left:4%%;right:4%%;top:6%%;height:46%%;box-sizing:border-box;font:15px/1.35 ui-monospace,monospace;padding:10px;border:0;border-radius:8px;background:#111;color:#f4f4f4;';
+				document.body.appendChild(box);
+			}
+			box.value = text;
+			box.style.display = 'block';
+			box.focus();
+			box.select();
+		})();
+		""" % quoted,
+		true
+	)
+	_set_copy_box(text, true)
+
+
+func _set_copy_box(text: String, shown: bool) -> void:
+	var box := find_child("CopyBox", true, false) as TextEdit
+	if box == null:
+		return
+	box.text = text
+	box.visible = shown
+	if shown:
+		_panel.visible = true
+		box.select_all()
 
 
 func _on_next_room() -> void:

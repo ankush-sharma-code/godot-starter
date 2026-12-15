@@ -45,8 +45,14 @@ func test_copy_text_contains_every_field() -> void:
 	var text := _panel.copy_text()
 	for field in _range_fields(_tuning):
 		assert_string_contains(text, field)
+	var box := _panel.find_child("CopyBox", true, false) as TextEdit
 	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
 		assert_eq(DisplayServer.clipboard_get(), text)
+		assert_false(box.visible)
+	else:
+		assert_true(box.visible)
+		for field in _range_fields(_tuning):
+			assert_string_contains(box.text, field)
 
 
 func _press_toggle() -> void:
