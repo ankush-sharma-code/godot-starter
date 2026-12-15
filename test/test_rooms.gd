@@ -1,9 +1,9 @@
 extends GutTest
 
 
-func test_run_has_ten_rooms() -> void:
+func test_run_has_two_rooms() -> void:
 	var run := preload("res://rooms/run_rooms.tres") as RunRooms
-	assert_eq(run.rooms.size(), 10)
+	assert_eq(run.rooms.size(), 2)
 	var with_gem := 0
 	for index in run.rooms.size():
 		var room := run.rooms[index].instantiate() as Room
@@ -17,7 +17,7 @@ func test_run_has_ten_rooms() -> void:
 		_assert_spawn_clear_of_spikes(room, spawn, index)
 		if room.has_collectible:
 			with_gem += 1
-	assert_eq(with_gem, 3)
+	assert_eq(with_gem, 1)
 
 
 func _assert_inside(point: Vector2, index: int, what: String) -> void:

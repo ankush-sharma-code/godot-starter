@@ -4,16 +4,8 @@ const ACTIONS := ["move_left", "move_right", "move_up", "move_down", "jump", "da
 
 # Each room is a list of [frames, action letters]. r/l/u/d move, j jump, x dash.
 const ROUTES := [
-	[[70, "r"], [30, "rj"], [50, "r"]],
-	[[8, "lj"], [4, "l"], [12, "lj"], [40, "r"]],
-	[[12, "r"], [8, "rx"], [40, "r"]],
-	[[40, "r"], [30, "rj"], [50, "r"]],
-	[[8, "lj"], [4, "l"], [12, "lj"], [50, "r"]],
-	[[12, "r"], [8, "rx"], [50, "r"]],
-	[[40, "r"], [190, ""], [80, "r"]],
-	[[90, "r"]],
-	[[12, "r"], [10, "rx"], [30, "r"], [24, "rj"], [40, "r"]],
-	[[10, "r"], [8, "rx"], [14, "r"], [8, "rx"], [40, "r"]],
+	[[8, "lj"], [4, "l"], [12, "lj"], [36, "r"], [18, "rj"], [36, "r"], [8, "rx"], [40, "r"]],
+	[[28, "r"], [22, "rj"], [70, "r"]],
 ]
 
 
@@ -22,7 +14,7 @@ func after_each() -> void:
 		Input.action_release(action)
 
 
-func test_each_room_route_reaches_the_exit(index = use_parameters([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])) -> void:
+func test_each_room_route_reaches_the_exit(index = use_parameters([0, 1])) -> void:
 	var run := preload("res://rooms/run_rooms.tres") as RunRooms
 	var root := Node2D.new()
 	add_child_autofree(root)

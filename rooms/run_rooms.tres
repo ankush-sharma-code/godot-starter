@@ -1,17 +1,9 @@
-[gd_resource type="Resource" script_class="RunRooms" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="RunRooms" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/rooms/run_rooms.gd" id="1_run"]
 [ext_resource type="PackedScene" path="res://rooms/room_01.tscn" id="2_r01"]
 [ext_resource type="PackedScene" path="res://rooms/room_02.tscn" id="3_r02"]
-[ext_resource type="PackedScene" path="res://rooms/room_03.tscn" id="4_r03"]
-[ext_resource type="PackedScene" path="res://rooms/room_04.tscn" id="5_r04"]
-[ext_resource type="PackedScene" path="res://rooms/room_05.tscn" id="6_r05"]
-[ext_resource type="PackedScene" path="res://rooms/room_06.tscn" id="7_r06"]
-[ext_resource type="PackedScene" path="res://rooms/room_07.tscn" id="8_r07"]
-[ext_resource type="PackedScene" path="res://rooms/room_08.tscn" id="9_r08"]
-[ext_resource type="PackedScene" path="res://rooms/room_09.tscn" id="10_r09"]
-[ext_resource type="PackedScene" path="res://rooms/room_10.tscn" id="11_r10"]
 
 [resource]
 script = ExtResource("1_run")
-rooms = Array[PackedScene]([ExtResource("2_r01"), ExtResource("3_r02"), ExtResource("4_r03"), ExtResource("5_r04"), ExtResource("6_r05"), ExtResource("7_r06"), ExtResource("8_r07"), ExtResource("9_r08"), ExtResource("10_r09"), ExtResource("11_r10")])
+rooms = Array[PackedScene]([ExtResource("2_r01"), ExtResource("3_r02")])

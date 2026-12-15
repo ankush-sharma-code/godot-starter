@@ -1,7 +1,9 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/rooms/room.gd" id="1_3rkp4"]
-[ext_resource type="Script" path="res://scripts/rooms/room_exit.gd" id="2_ajym0"]
+[ext_resource type="Script" path="res://scripts/rooms/room.gd" id="1_hic3l"]
+[ext_resource type="Script" path="res://scripts/rooms/crumble_platform.gd" id="2_iuil2"]
+[ext_resource type="Script" path="res://scripts/rooms/room_exit.gd" id="3_2pbdu"]
+[ext_resource type="Script" path="res://scripts/rooms/collectible.gd" id="4_mqfv4"]
 
 [sub_resource type="Image" id="Image_xvxof"]
 data = {
@@ -31,33 +33,67 @@ physics_layer_1/collision_layer = 4
 physics_layer_1/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_rkvq2")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hic3l"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12yh1"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87ryc"]
+size = Vector2(28, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qgagf"]
 size = Vector2(20, 24)
 
-[node name="Room" type="Node2D" unique_id=1631349740]
-script = ExtResource("1_3rkp4")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o0qti"]
+size = Vector2(12, 12)
 
-[node name="Background" type="Polygon2D" parent="." unique_id=183472336]
+[node name="Room" type="Node2D" unique_id=444806338]
+script = ExtResource("1_hic3l")
+
+[node name="Background" type="Polygon2D" parent="." unique_id=667562679]
 color = Color(0.14, 0.12, 0.22, 1)
 polygon = PackedVector2Array(0, 0, 320, 0, 320, 176, 0, 176)
 
-[node name="Solids" type="TileMapLayer" parent="." unique_id=572295370]
-tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA8AAAAAAAAAAAAAABAAAAAAAAAAAAAAABEAAAAAAAAAAAAAABIAAAAAAAAAAAAAABMAAAAAAAAAAAAAABQAAAAAAAAAAAAAABUAAAAAAAAAAAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAABABUAAAAAAAAAAAACABUAAAAAAAAAAAADABUAAAAAAAAAAAAEABUAAAAAAAAAAAAFABUAAAAAAAAAAAAFABIAAAAAAAAAAAAGABIAAAAAAAAAAAAHABIAAAAAAAAAAAAIABIAAAAAAAAAAAAJABIAAAAAAAAAAAAKABIAAAAAAAAAAAALABIAAAAAAAAAAAAMABIAAAAAAAAAAAANABIAAAAAAAAAAAAOABIAAAAAAAAAAAAFABMAAAAAAAAAAAAGABMAAAAAAAAAAAAHABMAAAAAAAAAAAAIABMAAAAAAAAAAAAJABMAAAAAAAAAAAAKABMAAAAAAAAAAAALABMAAAAAAAAAAAAMABMAAAAAAAAAAAANABMAAAAAAAAAAAAOABMAAAAAAAAAAAA=")
+[node name="Solids" type="TileMapLayer" parent="." unique_id=1496678719]
+tile_map_data = PackedByteArray("AAAAABQAAAAAAAAAAAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAAAABUAAAAAAAAAAAABABUAAAAAAAAAAAACABUAAAAAAAAAAAADABUAAAAAAAAAAAAEABUAAAAAAAAAAAAFABUAAAAAAAAAAAAGABUAAAAAAAAAAAAHABUAAAAAAAAAAAAIABUAAAAAAAAAAAAJABUAAAAAAAAAAAAKABUAAAAAAAAAAAALABUAAAAAAAAAAAAMABUAAAAAAAAAAAANABUAAAAAAAAAAAAOABUAAAAAAAAAAAAPABUAAAAAAAAAAAAQABUAAAAAAAAAAAARABUAAAAAAAAAAAABABIAAAAAAAAAAAACABIAAAAAAAAAAAADABIAAAAAAAAAAAABABMAAAAAAAAAAAACABMAAAAAAAAAAAADABMAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAAbABQAAAAAAAAAAAAcABQAAAAAAAAAAAAdABQAAAAAAAAAAAAeABQAAAAAAAAAAAAfABQAAAAAAAAAAAAgABQAAAAAAAAAAAAhABQAAAAAAAAAAAAiABQAAAAAAAAAAAAjABQAAAAAAAAAAAAkABQAAAAAAAAAAAAlABQAAAAAAAAAAAAmABQAAAAAAAAAAAAnABQAAAAAAAAAAAAUABUAAAAAAAAAAAAVABUAAAAAAAAAAAAWABUAAAAAAAAAAAAXABUAAAAAAAAAAAAYABUAAAAAAAAAAAAZABUAAAAAAAAAAAAaABUAAAAAAAAAAAAbABUAAAAAAAAAAAAcABUAAAAAAAAAAAAdABUAAAAAAAAAAAAeABUAAAAAAAAAAAAfABUAAAAAAAAAAAAgABUAAAAAAAAAAAAhABUAAAAAAAAAAAAiABUAAAAAAAAAAAAjABUAAAAAAAAAAAAkABUAAAAAAAAAAAAlABUAAAAAAAAAAAAmABUAAAAAAAAAAAAnABUAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_11117")
 
-[node name="Spikes" type="TileMapLayer" parent="." unique_id=615922935]
+[node name="Spikes" type="TileMapLayer" parent="." unique_id=1091828112]
+tile_map_data = PackedByteArray("AAAMABMAAAABAAAAAAANABMAAAABAAAAAAA=")
 tile_set = SubResource("TileSet_11117")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1855011782]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1968733787]
 position = Vector2(160, 88)
 
-[node name="Spawn" type="Marker2D" parent="." unique_id=374224149]
-position = Vector2(12, 160)
+[node name="Crumble" type="AnimatableBody2D" parent="." unique_id=1500148257]
+position = Vector2(156, 164)
+script = ExtResource("2_iuil2")
 
-[node name="Exit" type="Area2D" parent="." unique_id=1262045050]
-position = Vector2(72, 144)
-script = ExtResource("2_ajym0")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crumble" unique_id=2090663457]
+shape = SubResource("RectangleShape2D_12yh1")
 
-[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="Exit" unique_id=1733138821]
+[node name="@Polygon2D@3" type="Polygon2D" parent="Crumble" unique_id=535450695]
+color = Color(0.72, 0.5, 0.42, 1)
+polygon = PackedVector2Array(-16, -4, 16, -4, 16, 4, -16, 4)
+
+[node name="Top" type="Area2D" parent="Crumble" unique_id=524534885]
+
+[node name="@CollisionShape2D@4" type="CollisionShape2D" parent="Crumble/Top" unique_id=248828557]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_87ryc")
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=424771282]
+position = Vector2(48, 160)
+
+[node name="Exit" type="Area2D" parent="." unique_id=1564848172]
+position = Vector2(260, 160)
+script = ExtResource("3_2pbdu")
+
+[node name="@CollisionShape2D@5" type="CollisionShape2D" parent="Exit" unique_id=1143121841]
 position = Vector2(0, -12)
-shape = SubResource("RectangleShape2D_hic3l")
+shape = SubResource("RectangleShape2D_qgagf")
+
+[node name="Collectible" type="Area2D" parent="." unique_id=1066550554]
+position = Vector2(16, 136)
+script = ExtResource("4_mqfv4")
+
+[node name="@CollisionShape2D@6" type="CollisionShape2D" parent="Collectible" unique_id=2132011230]
+shape = SubResource("RectangleShape2D_o0qti")
