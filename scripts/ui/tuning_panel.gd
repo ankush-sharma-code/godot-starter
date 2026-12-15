@@ -210,7 +210,6 @@ func _copy_on_web(text: String) -> void:
 		""" % quoted,
 		true
 	)
-	_set_copy_box(text, true)
 
 
 func _set_copy_box(text: String, shown: bool) -> void:
