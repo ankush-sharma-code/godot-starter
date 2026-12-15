@@ -1,0 +1,103 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(320, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(320, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(8, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_column"]
+size = Vector2(8, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spike"]
+size = Vector2(4, 4)
+
+[node name="Sandbox" type="Node2D"]
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.15, 0.17, 0.24, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 176, 0, 176)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(160, 88)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(160, 172)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Visual" type="Polygon2D" parent="Floor"]
+color = Color(0.42, 0.46, 0.55, 1)
+polygon = PackedVector2Array(-160, -4, 160, -4, 160, 4, -160, 4)
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(160, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Visual" type="Polygon2D" parent="Ceiling"]
+color = Color(0.42, 0.46, 0.55, 1)
+polygon = PackedVector2Array(-160, -4, 160, -4, 160, 4, -160, 4)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(4, 88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="Polygon2D" parent="LeftWall"]
+color = Color(0.42, 0.46, 0.55, 1)
+polygon = PackedVector2Array(-4, -80, 4, -80, 4, 80, -4, 80)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(316, 88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="Polygon2D" parent="RightWall"]
+color = Color(0.42, 0.46, 0.55, 1)
+polygon = PackedVector2Array(-4, -80, 4, -80, 4, 80, -4, 80)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(100, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Polygon2D" parent="Platform"]
+color = Color(0.55, 0.58, 0.66, 1)
+polygon = PackedVector2Array(-32, -4, 32, -4, 32, 4, -32, 4)
+
+[node name="Column" type="StaticBody2D" parent="."]
+position = Vector2(220, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Column"]
+shape = SubResource("RectangleShape2D_column")
+
+[node name="Visual" type="Polygon2D" parent="Column"]
+color = Color(0.42, 0.46, 0.55, 1)
+polygon = PackedVector2Array(-4, -48, 4, -48, 4, 48, -4, 48)
+
+[node name="Spike" type="StaticBody2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+position = Vector2(160, 166)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spike"]
+shape = SubResource("RectangleShape2D_spike")
+
+[node name="Visual" type="Polygon2D" parent="Spike"]
+color = Color(0.9, 0.32, 0.38, 1)
+polygon = PackedVector2Array(-5, 2, 0, -8, 5, 2)
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(28, 168)

@@ -1,6 +1,6 @@
 # godot-starter
 
-A small Godot 4 2D platformer. Move with A/D or the arrow keys, jump with Space, W, or Up. On a touch screen, the on-screen buttons feed those same actions.
+A small Godot 4 precision platformer. Move with WASD or the arrow keys, jump with C or Space, dash with X or Shift. On a touch screen, the stick and buttons feed those same actions.
 
 Godot is pinned to **4.7.2** and tests use **GUT 9.7.1**. That GUT release supports Godot 4.7.x. Godot 4.8 is newer than any GUT release, so the engine stays on 4.7.2. CI reads the pin from `GODOT_VERSION`.
 

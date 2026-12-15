@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_controls"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_stick.gd" id="2_stick"]
+[ext_resource type="Texture2D" path="res://assets/touch_button.png" id="3_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_btn"]
+radius = 48.0
+
+[node name="TouchControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_controls")
+
+[node name="VirtualStick" type="Control" parent="."]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 54.0
+offset_right = 80.0
+offset_bottom = 126.0
+script = ExtResource("2_stick")
+
+[node name="Dash" type="TouchScreenButton" parent="."]
+position = Vector2(248, 48)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_btn")
+shape_centered = true
+action = "dash"
+visibility_mode = 1
+texture_normal = ExtResource("3_tex")
+modulate = Color(1, 0.55, 0.42, 1)
+
+[node name="Jump" type="TouchScreenButton" parent="."]
+position = Vector2(248, 104)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_btn")
+shape_centered = true
+action = "jump"
+visibility_mode = 1
+texture_normal = ExtResource("3_tex")
+modulate = Color(0.75, 0.95, 1, 1)
