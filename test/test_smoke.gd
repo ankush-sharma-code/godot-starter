@@ -1,12 +1,9 @@
 extends GutTest
 
 
-func test_main_loads_first_room() -> void:
-	var main := preload("res://scenes/main.tscn").instantiate()
+func test_main_loads_into_title() -> void:
+	var main := preload("res://scenes/main.tscn").instantiate() as Game
 	add_child_autofree(main)
-	var player := main.get_node("Player") as Player
-	var spawn := main.get_node("Room/Spawn") as Marker2D
-	assert_not_null(player)
-	assert_not_null(spawn)
-	assert_eq(player.global_position, spawn.global_position)
-	assert_not_null(main.get_node("Room/Camera2D"))
+	assert_eq(main.screen, Game.Screen.TITLE)
+	assert_null(main.get_node_or_null("Room"))
+	assert_true(main.get_node("HUD/Title").visible)
