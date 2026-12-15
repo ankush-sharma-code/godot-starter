@@ -14,6 +14,8 @@ func _layout() -> void:
 	stick.size = Vector2(72, 72)
 	var jump := $Jump as TouchScreenButton
 	var dash := $Dash as TouchScreenButton
+	var gear := $Gear as TouchScreenButton
 	# Texture is 96px and the node scale is 0.5, so the visual center sits 24px from position.
 	jump.position = Vector2(vp.x - 28.0, vp.y * 0.72) - Vector2(24, 24)
 	dash.position = Vector2(vp.x - 28.0, vp.y * 0.40) - Vector2(24, 24)
+	gear.position = Vector2(vp.x - 46.0, 4.0)
