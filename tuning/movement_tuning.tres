@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MovementTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/movement/movement_tuning.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+gravity = 900.0
+fall_gravity_multiplier = 1.8
+jump_release_gravity_multiplier = 2.5
+jump_velocity = -230.0
+max_fall_speed = 240.0
+run_speed = 100.0
+run_accel = 1200.0
+run_decel = 1600.0
+air_accel_multiplier = 0.75
+dash_speed = 260.0
+dash_duration = 0.14
+dash_end_speed = 150.0
+coyote_time = 0.1
+jump_buffer = 0.1
+wall_slide_max_speed = 40.0
+wall_jump_h_speed = 130.0
+wall_jump_lock_time = 0.12
